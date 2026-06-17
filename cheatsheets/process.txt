@@ -1,0 +1,16 @@
+ps aux                      List running processes
+ps aux | grep name           Find process by name
+top                         Show live process usage
+htop                        Show interactive process usage
+kill PID                    Terminate process
+kill -9 PID                 Force terminate process
+pkill name                  Kill processes by name
+pgrep name                  Find process IDs by name
+lsof -i :PORT               Find process using port
+jobs                        List shell jobs
+fg %1                       Bring job to foreground
+bg %1                       Resume job in background
+command &                   Run command in background
+nohup command &             Keep command running after logout
+nice -n 10 command           Run command with lower priority
+renice 10 -p PID             Change process priority

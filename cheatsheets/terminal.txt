@@ -1,0 +1,27 @@
+pwd                         Print current directory
+ls                          List files
+ls -la                      List all files with details
+cd path                     Change directory
+cd ..                       Move to parent directory
+mkdir name                  Create a directory
+mkdir -p path/to/dir         Create nested directories
+touch file.txt              Create an empty file
+cp source dest              Copy file or directory
+cp -R source dest            Copy directory recursively
+mv old new                  Move or rename file
+rm file                     Remove file
+rm -r dir                   Remove directory recursively
+cat file                    Print file content
+less file                   View file page by page
+head file                   Show first lines
+tail file                   Show last lines
+tail -f file                Follow file changes
+find . -name "*.txt"         Find files by name
+grep "text" file            Search text in file
+grep -R "text" .             Search text recursively
+which command               Show command path
+chmod +x file               Make file executable
+du -sh path                 Show total size
+df -h                       Show disk free space
+history                     Show shell history
+clear                       Clear terminal

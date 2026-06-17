@@ -1,0 +1,85 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+APP_NAME="shelp"
+INSTALL_DIR="${SHELP_HOME:-$HOME/.local/share/$APP_NAME}"
+CHEATSHEET_DIR="$INSTALL_DIR/cheatsheets"
+
+print_help() {
+  cat <<'EOF'
+Developer Cheat Sheet
+
+Available commands
+
+sterminal
+smacos
+sgit
+sgithub
+sdocker
+spython
+sjava
+snode
+spostgres
+snetwork
+sssh
+sprocess
+sdisk
+sbrew
+shelp-config
+
+Example
+
+sgit
+sdocker
+EOF
+}
+
+command_to_topic() {
+  local command_name="$1"
+
+  case "$command_name" in
+    sk8s) printf '%s\n' "kubernetes" ;;
+    *) printf '%s\n' "${command_name#s}" ;;
+  esac
+}
+
+print_cheatsheet() {
+  local command_name topic file
+
+  if [ "${1:-}" = "--command" ]; then
+    command_name="$(basename "${2:-}")"
+  else
+    command_name="$(basename "$0")"
+  fi
+
+  topic="$(command_to_topic "$command_name")"
+  file="$CHEATSHEET_DIR/$topic.txt"
+
+  if [ ! -f "$file" ]; then
+    printf 'shelp: cheatsheet not found: %s\n' "$file" >&2
+    printf 'Run install.sh again, or add %s.txt to %s.\n' "$topic" "$CHEATSHEET_DIR" >&2
+    exit 1
+  fi
+
+  cat "$file"
+}
+
+main() {
+  local command_name
+  command_name="$(basename "$0")"
+
+  case "$command_name" in
+    shelp)
+      if [ "${1:-}" = "--command" ]; then
+        print_cheatsheet "$@"
+      else
+        print_help
+      fi
+      ;;
+    *)
+      print_cheatsheet
+      ;;
+  esac
+}
+
+main "$@"

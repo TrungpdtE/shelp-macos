@@ -1,0 +1,16 @@
+ping host                   Test network reachability
+curl URL                    Fetch URL
+curl -I URL                 Show response headers
+curl -L URL                 Follow redirects
+dig domain                  Query DNS records
+dig +short domain           Show short DNS answer
+nslookup domain             Query DNS with nslookup
+traceroute host             Trace route to host
+netstat -an                 Show network connections
+lsof -i :PORT               Show process using port
+nc -vz host port             Test TCP port
+ifconfig                    Show network interfaces
+ipconfig getifaddr en0       Show Wi-Fi IP address
+route -n get default         Show default route
+scutil --dns                Show DNS resolver config
+networkQuality              Run macOS network quality test

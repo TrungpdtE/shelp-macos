@@ -1,0 +1,318 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+APP_NAME="shelp"
+PREFIX="${HOME}/.local"
+BIN_DIR="${PREFIX}/bin"
+INSTALL_DIR="${SHELP_HOME:-$PREFIX/share/$APP_NAME}"
+CHEATSHEET_DIR="$INSTALL_DIR/cheatsheets"
+
+fail() {
+  printf 'shelp-config: %s\n' "$*" >&2
+  exit 1
+}
+
+pause() {
+  printf '\nPress Enter to continue... '
+  IFS= read -r _
+}
+
+command_for_topic() {
+  local topic="$1"
+
+  case "$topic" in
+    kubernetes) printf '%s\n' "sk8s" ;;
+    *) printf 's%s\n' "$topic" ;;
+  esac
+}
+
+validate_topic() {
+  local topic="$1"
+
+  case "$topic" in
+    ""|*[!abcdefghijklmnopqrstuvwxyz0123456789_-]*)
+      return 1
+      ;;
+    *)
+      return 0
+      ;;
+  esac
+}
+
+create_command_wrapper() {
+  local topic="$1"
+  local command_name command_path
+
+  command_name="$(command_for_topic "$topic")"
+  command_path="$BIN_DIR/$command_name"
+
+  mkdir -p "$BIN_DIR"
+  cat >"$command_path" <<'EOF'
+#!/usr/bin/env bash
+exec shelp --command "$(basename "$0")" "$@"
+EOF
+  chmod +x "$command_path"
+}
+
+ensure_installed() {
+  [ -d "$CHEATSHEET_DIR" ] || fail "installed cheatsheet directory not found: $CHEATSHEET_DIR"
+  [ -x "$BIN_DIR/shelp" ] || fail "shelp is not installed in $BIN_DIR. Run ./install.sh first."
+}
+
+print_header() {
+  clear 2>/dev/null || true
+  printf 'shelp-config\n'
+  printf '============\n'
+  printf 'Cheatsheets: %s\n\n' "$CHEATSHEET_DIR"
+}
+
+list_topics() {
+  local file topic command_name
+
+  print_header
+  printf 'Topics\n\n'
+
+  for file in "$CHEATSHEET_DIR"/*.txt; do
+    [ -f "$file" ] || continue
+    topic="$(basename "$file" .txt)"
+    command_name="$(command_for_topic "$topic")"
+    printf '%-16s %s\n' "$command_name" "$topic.txt"
+  done
+}
+
+prompt_topic() {
+  local topic
+
+  printf 'Topic name (example: git, docker, aws): ' >&2
+  IFS= read -r topic
+  topic="$(printf '%s' "$topic" | tr '[:upper:]' '[:lower:]')"
+
+  validate_topic "$topic" || {
+    printf 'Invalid topic. Use lowercase letters, numbers, underscore, or hyphen.\n' >&2
+    return 1
+  }
+
+  printf '%s\n' "$topic"
+}
+
+choose_existing_topic() {
+  local topic file
+
+  topic="$(prompt_topic)" || return 1
+  file="$CHEATSHEET_DIR/$topic.txt"
+
+  if [ ! -f "$file" ]; then
+    printf 'Topic not found: %s\n' "$topic" >&2
+    return 1
+  fi
+
+  printf '%s\n' "$topic"
+}
+
+show_topic_lines() {
+  local topic="$1"
+  local file="$CHEATSHEET_DIR/$topic.txt"
+
+  printf '\n%s (%s)\n\n' "$topic" "$(command_for_topic "$topic")"
+  if [ -s "$file" ]; then
+    nl -ba "$file"
+  else
+    printf '(empty)\n'
+  fi
+}
+
+create_topic() {
+  local topic file command_name
+
+  print_header
+  printf 'Create Topic\n\n'
+  topic="$(prompt_topic)" || {
+    pause
+    return 0
+  }
+
+  file="$CHEATSHEET_DIR/$topic.txt"
+  command_name="$(command_for_topic "$topic")"
+
+  if [ -f "$file" ]; then
+    printf 'Topic already exists: %s\n' "$topic"
+  else
+    : >"$file"
+    create_command_wrapper "$topic"
+    printf 'Created %s and command %s.\n' "$file" "$command_name"
+  fi
+
+  pause
+}
+
+add_line() {
+  local topic file command_text description
+
+  print_header
+  printf 'Add Command Line\n\n'
+  topic="$(choose_existing_topic)" || {
+    pause
+    return 0
+  }
+
+  file="$CHEATSHEET_DIR/$topic.txt"
+  printf 'Command to show: '
+  IFS= read -r command_text
+  [ -n "$command_text" ] || {
+    printf 'Nothing added.\n'
+    pause
+    return 0
+  }
+
+  printf 'Description: '
+  IFS= read -r description
+
+  printf '%-28s %s\n' "$command_text" "$description" >>"$file"
+  printf 'Added to %s.\n' "$file"
+  pause
+}
+
+edit_line() {
+  local topic file line_number current_line new_line tmp
+
+  print_header
+  printf 'Edit Command Line\n\n'
+  topic="$(choose_existing_topic)" || {
+    pause
+    return 0
+  }
+
+  file="$CHEATSHEET_DIR/$topic.txt"
+  show_topic_lines "$topic"
+
+  printf '\nLine number to edit: '
+  IFS= read -r line_number
+  case "$line_number" in
+    ""|*[!0123456789]*)
+      printf 'Invalid line number.\n'
+      pause
+      return 0
+      ;;
+  esac
+
+  current_line="$(awk -v n="$line_number" 'NR == n { print; found = 1 } END { if (!found) exit 1 }' "$file")" || {
+    printf 'Line not found.\n'
+    pause
+    return 0
+  }
+
+  printf '\nCurrent: %s\n' "$current_line"
+  printf 'New full line: '
+  IFS= read -r new_line
+
+  [ -n "$new_line" ] || {
+    printf 'Nothing changed.\n'
+    pause
+    return 0
+  }
+
+  tmp="$(mktemp)"
+  awk -v n="$line_number" -v replacement="$new_line" '
+    NR == n { print replacement; next }
+    { print }
+  ' "$file" >"$tmp"
+  mv "$tmp" "$file"
+
+  printf 'Updated line %s in %s.\n' "$line_number" "$file"
+  pause
+}
+
+delete_line() {
+  local topic file line_number current_line confirm tmp
+
+  print_header
+  printf 'Delete Command Line\n\n'
+  topic="$(choose_existing_topic)" || {
+    pause
+    return 0
+  }
+
+  file="$CHEATSHEET_DIR/$topic.txt"
+  show_topic_lines "$topic"
+
+  printf '\nLine number to delete: '
+  IFS= read -r line_number
+  case "$line_number" in
+    ""|*[!0123456789]*)
+      printf 'Invalid line number.\n'
+      pause
+      return 0
+      ;;
+  esac
+
+  current_line="$(awk -v n="$line_number" 'NR == n { print; found = 1 } END { if (!found) exit 1 }' "$file")" || {
+    printf 'Line not found.\n'
+    pause
+    return 0
+  }
+
+  printf '\nDelete: %s\n' "$current_line"
+  printf 'Type yes to confirm: '
+  IFS= read -r confirm
+
+  [ "$confirm" = "yes" ] || {
+    printf 'Nothing deleted.\n'
+    pause
+    return 0
+  }
+
+  tmp="$(mktemp)"
+  awk -v n="$line_number" 'NR != n { print }' "$file" >"$tmp"
+  mv "$tmp" "$file"
+
+  printf 'Deleted line %s from %s.\n' "$line_number" "$file"
+  pause
+}
+
+view_topic() {
+  local topic
+
+  print_header
+  printf 'View Topic\n\n'
+  topic="$(choose_existing_topic)" || {
+    pause
+    return 0
+  }
+
+  show_topic_lines "$topic"
+  pause
+}
+
+main_menu() {
+  local choice
+
+  while true; do
+    print_header
+    cat <<'EOF'
+1. List topics
+2. View topic
+3. Add command line
+4. Edit command line
+5. Delete command line
+6. Create new topic
+7. Quit
+
+EOF
+    printf 'Choose an option: '
+    IFS= read -r choice
+
+    case "$choice" in
+      1) list_topics; pause ;;
+      2) view_topic ;;
+      3) add_line ;;
+      4) edit_line ;;
+      5) delete_line ;;
+      6) create_topic ;;
+      7|q|quit|exit) break ;;
+      *) printf 'Unknown option.\n'; pause ;;
+    esac
+  done
+}
+
+ensure_installed
+main_menu

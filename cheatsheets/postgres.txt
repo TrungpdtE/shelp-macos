@@ -1,0 +1,18 @@
+psql --version              Show PostgreSQL client version
+psql -h host -U user -d db    Connect to database
+psql -d db                  Connect to local database
+\l                          List databases inside psql
+\c db                       Connect to database inside psql
+\dt                         List tables inside psql
+\d table                    Describe table inside psql
+\du                         List roles inside psql
+\q                          Quit psql
+createdb name               Create database
+dropdb name                 Drop database
+createuser name             Create database user
+dropuser name               Drop database user
+pg_dump db > dump.sql        Dump database to SQL file
+psql db < dump.sql           Restore SQL dump
+pg_restore -d db dump.dump   Restore custom dump
+brew services start postgresql Start PostgreSQL with Homebrew
+brew services stop postgresql Stop PostgreSQL with Homebrew

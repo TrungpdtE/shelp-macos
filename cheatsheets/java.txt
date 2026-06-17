@@ -1,0 +1,18 @@
+java -version               Show Java runtime version
+javac -version              Show Java compiler version
+javac Main.java             Compile Java file
+java Main                   Run compiled class
+jar tf app.jar              List jar contents
+jar xf app.jar              Extract jar
+mvn -version                Show Maven version
+mvn clean                   Remove Maven build output
+mvn compile                 Compile Maven project
+mvn test                    Run Maven tests
+mvn package                 Build Maven package
+mvn clean install           Build and install locally
+gradle --version            Show Gradle version
+gradle tasks                List Gradle tasks
+gradle build                Build Gradle project
+gradle test                 Run Gradle tests
+./gradlew build             Build with project Gradle wrapper
+./gradlew test              Test with project Gradle wrapper

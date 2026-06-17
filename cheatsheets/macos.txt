@@ -1,0 +1,21 @@
+sw_vers                     Show macOS version
+uname -m                    Show CPU architecture
+system_profiler SPHardwareDataType Show hardware summary
+softwareupdate -l            List available system updates
+open .                      Open current folder in Finder
+open file                   Open file with default app
+open -a "App Name"           Open an application
+pbcopy < file               Copy file content to clipboard
+pbpaste                     Print clipboard content
+defaults read domain key     Read macOS preference
+defaults write domain key value Write macOS preference
+killall Finder              Restart Finder
+say "hello"                 Speak text
+caffeinate                  Prevent sleep while running
+pmset -g                    Show power settings
+scutil --dns                Show DNS configuration
+networksetup -listallhardwareports List network ports
+diskutil list               List disks and partitions
+diskutil info /             Show root disk information
+xcode-select -p             Show active developer directory
+xcode-select --install       Install command line tools

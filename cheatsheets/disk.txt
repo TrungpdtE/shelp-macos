@@ -1,0 +1,16 @@
+df -h                       Show disk free space
+du -sh path                 Show total size of path
+du -h -d 1 .                Show size of current subfolders
+diskutil list               List disks
+diskutil info /             Show root volume info
+diskutil verifyVolume /      Verify root volume
+mount                       List mounted filesystems
+ls -lh                      List files with human sizes
+find . -size +100M           Find files larger than 100 MB
+find . -type f -name "*.log" Find log files
+tar -czf archive.tar.gz dir  Create gzip tar archive
+tar -xzf archive.tar.gz      Extract gzip tar archive
+zip -r archive.zip dir       Create zip archive
+unzip archive.zip            Extract zip archive
+md5 file                    Print MD5 checksum
+shasum -a 256 file           Print SHA-256 checksum

@@ -1,0 +1,23 @@
+git init                    Create a new repository
+git clone URL               Clone a repository
+git status                  Check repository status
+git add file                Stage a file
+git add .                   Stage all changes
+git commit -m "msg"          Commit staged changes
+git log --oneline           Show compact commit history
+git diff                    Show unstaged changes
+git diff --staged           Show staged changes
+git branch                  List local branches
+git branch name             Create a branch
+git switch name             Switch branch
+git switch -c name           Create and switch branch
+git merge branch            Merge branch into current branch
+git pull                    Fetch and merge remote changes
+git push                    Push commits
+git push -u origin branch    Push branch and set upstream
+git remote -v               List remotes
+git stash                   Save local changes
+git stash pop               Restore latest stash
+git restore file            Discard unstaged file changes
+git restore --staged file    Unstage a file
+git tag                     List tags

@@ -1,0 +1,17 @@
+brew --version              Show Homebrew version
+brew update                 Update Homebrew metadata
+brew upgrade                Upgrade installed packages
+brew install package         Install package
+brew uninstall package       Remove package
+brew list                   List installed formulae
+brew list --cask             List installed casks
+brew search name             Search packages
+brew info package            Show package details
+brew outdated               Show outdated packages
+brew cleanup                Remove old package versions
+brew doctor                 Diagnose Homebrew issues
+brew services list           List services
+brew services start name     Start service
+brew services stop name      Stop service
+brew tap                    List taps
+brew tap owner/repo          Add tap
