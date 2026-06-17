@@ -1,0 +1,23 @@
+docker version              Show Docker client and server version
+docker info                 Show Docker system information
+docker ps                   List running containers
+docker ps -a                List all containers
+docker images               List images
+docker pull image           Download an image
+docker build -t name .       Build image from Dockerfile
+docker run image            Run a container
+docker run -it image sh      Run interactive shell
+docker stop container        Stop container
+docker start container       Start container
+docker restart container     Restart container
+docker logs container        Show container logs
+docker logs -f container     Follow container logs
+docker exec -it container sh Open shell in container
+docker rm container          Remove container
+docker rmi image             Remove image
+docker system df             Show Docker disk usage
+docker system prune          Remove unused Docker data
+docker compose up            Start compose services
+docker compose up -d         Start compose services in background
+docker compose down          Stop and remove compose services
+docker compose logs -f       Follow compose logs

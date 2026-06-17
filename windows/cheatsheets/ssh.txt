@@ -1,0 +1,15 @@
+ssh user@host               Connect to host
+ssh -p PORT user@host        Connect using custom port
+ssh-keygen -t ed25519        Create Ed25519 SSH key
+ssh-add ~/.ssh/id_ed25519    Add SSH key to agent
+ssh-copy-id user@host        Copy public key to server
+scp file user@host:path      Copy file to server
+scp user@host:path file      Copy file from server
+rsync -av dir user@host:path Sync directory to server
+ssh -L local:host:remote user@host Create local tunnel
+ssh -N -L local:host:remote user@host Tunnel without remote shell
+ssh -v user@host             Debug SSH connection
+ssh-keyscan host             Print host public keys
+chmod 700 ~/.ssh             Secure SSH directory
+chmod 600 ~/.ssh/id_ed25519  Secure private key
+chmod 644 ~/.ssh/id_ed25519.pub Secure public key

@@ -1,6 +1,6 @@
 # shelp
 
-`shelp` is a lightweight offline cheat sheet CLI for macOS developers.
+`shelp` is a lightweight offline cheat sheet CLI for developers.
 
 It installs simple terminal commands such as `sgit`, `sdocker`, `spython`, and `sbrew`. Each command prints a plain text cheat sheet from the user's local machine.
 
@@ -9,6 +9,7 @@ No Homebrew, sudo, network access, colors, Markdown rendering, or external depen
 ## Features
 
 - Pure Bash macOS CLI
+- PowerShell Windows 11 CLI
 - Offline by default
 - Installs into `~/.local/bin`
 - Stores editable cheat sheets in `~/.local/share/shelp/cheatsheets`
@@ -17,9 +18,9 @@ No Homebrew, sudo, network access, colors, Markdown rendering, or external depen
 - Interactive `shelp-config` editor for adding, editing, and deleting entries
 - Idempotent installer
 - No sudo required
-- Works on Apple Silicon and Intel Macs
+- Works on Apple Silicon, Intel Macs, and Windows 11
 
-## Installation
+## macOS Installation
 
 Clone the repository and run:
 
@@ -43,6 +44,17 @@ After installation, open a new terminal or run:
 ```sh
 source ~/.zshrc
 ```
+
+## Windows 11 Installation
+
+Open PowerShell from the `windows` folder and run:
+
+```powershell
+Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass
+.\install.ps1
+```
+
+The Windows installer creates `%LOCALAPPDATA%\shelp`, generates `.cmd` commands, and adds `%LOCALAPPDATA%\shelp\bin` to the user PATH. Open a new Windows Terminal tab after installation.
 
 ## Usage
 
@@ -80,6 +92,15 @@ sbrew
 shelp-config
 ```
 
+Windows-specific commands include:
+
+```text
+spowershell
+swindows
+swinget
+swsl
+```
+
 Edit installed cheat sheets interactively:
 
 ```sh
@@ -96,7 +117,8 @@ shelp/
 ├── LICENSE
 ├── bin/
 ├── cheatsheets/
-└── scripts/
+├── scripts/
+└── windows/
 ```
 
 Installed user files:
@@ -105,6 +127,14 @@ Installed user files:
 ~/.local/bin/
 ~/.local/share/shelp/
 └── cheatsheets/
+```
+
+Windows installed user files:
+
+```text
+%LOCALAPPDATA%\shelp\
+├── bin\
+└── cheatsheets\
 ```
 
 ## Customization
@@ -124,6 +154,12 @@ git commit -m "msg"    Commit changes
 ```
 
 The executables always read from the installed cheat sheets, not from the repository copy.
+
+On Windows, edit:
+
+```text
+%LOCALAPPDATA%\shelp\cheatsheets\git.txt
+```
 
 ## Plugin Cheat Sheets
 
@@ -167,6 +203,8 @@ supdate
 
 The updater runs `git pull --ff-only` from the original git checkout and then runs `install.sh` again. Keep the cloned repository available if you want to use `supdate`.
 
+On Windows, `supdate` pulls the original git checkout and runs `windows\install.ps1 -OverwriteCheatsheets`.
+
 ## Uninstall
 
 Run:
@@ -182,6 +220,13 @@ The uninstaller removes:
 - The PATH line added by `install.sh`
 
 It leaves unrelated shell configuration untouched.
+
+On Windows:
+
+```powershell
+cd windows
+.\uninstall.ps1
+```
 
 ## License
 

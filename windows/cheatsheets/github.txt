@@ -1,0 +1,19 @@
+gh auth login               Sign in to GitHub CLI
+gh auth status              Check GitHub CLI auth status
+gh repo clone owner/repo     Clone a GitHub repository
+gh repo create              Create a repository
+gh repo view --web           Open repository in browser
+gh pr status                Show pull request status
+gh pr create                Create a pull request
+gh pr checkout NUMBER        Check out a pull request
+gh pr view NUMBER            View pull request details
+gh pr diff NUMBER            Show pull request diff
+gh pr merge NUMBER           Merge a pull request
+gh issue list               List issues
+gh issue view NUMBER         View issue details
+gh issue create             Create an issue
+gh workflow list            List GitHub Actions workflows
+gh run list                 List workflow runs
+gh run watch                Watch latest workflow run
+gh release list             List releases
+gh release create TAG        Create a release

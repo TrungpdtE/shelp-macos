@@ -1,0 +1,20 @@
+Get-Location                 Show current directory
+Set-Location path            Change directory
+Get-ChildItem                List files and folders
+Get-ChildItem -Force         List hidden files too
+New-Item file.txt            Create a file
+New-Item -ItemType Directory name Create a directory
+Copy-Item source dest        Copy file or folder
+Move-Item old new            Move or rename item
+Remove-Item file             Remove file
+Remove-Item dir -Recurse     Remove directory recursively
+Get-Content file             Print file content
+Set-Content file "text"      Write text to file
+Add-Content file "text"      Append text to file
+Select-String "text" file    Search text in file
+Get-Command name             Find command information
+Get-Help command             Show help for command
+Get-History                  Show command history
+Clear-Host                   Clear terminal
+$env:Path                    Print current PATH
+Test-Path path               Check whether path exists

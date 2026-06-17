@@ -1,0 +1,16 @@
+ping host                   Test network reachability
+curl URL                    Fetch URL
+curl -I URL                 Show response headers
+nslookup domain             Query DNS records
+Resolve-DnsName domain       Resolve DNS with PowerShell
+tracert host                Trace route to host
+Test-NetConnection host      Test host connectivity
+Test-NetConnection host -Port 443 Test TCP port
+ipconfig                    Show IP configuration
+ipconfig /all               Show detailed IP configuration
+ipconfig /flushdns          Clear DNS resolver cache
+Get-NetIPAddress            List IP addresses
+Get-NetAdapter              List network adapters
+Get-DnsClientServerAddress  Show DNS server settings
+netstat -ano                Show connections with process IDs
+netsh wlan show profiles    List saved Wi-Fi profiles

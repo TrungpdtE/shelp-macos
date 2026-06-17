@@ -1,0 +1,15 @@
+Get-Process                 List running processes
+Get-Process name            Find process by name
+Stop-Process -Id PID         Stop process by PID
+Stop-Process -Name name      Stop process by name
+tasklist                    List running processes in cmd
+taskkill /PID PID            Kill process by PID
+taskkill /IM name.exe        Kill process by image name
+taskkill /F /PID PID         Force kill process by PID
+Get-Service                 List services
+Get-Service name            Show service status
+Start-Service name           Start service
+Stop-Service name            Stop service
+Restart-Service name         Restart service
+Get-NetTCPConnection        List TCP connections
+Get-NetTCPConnection -LocalPort PORT Find connection by local port

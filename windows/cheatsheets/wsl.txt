@@ -1,0 +1,15 @@
+wsl --status                 Show WSL status
+wsl --version                Show WSL version
+wsl --install                Install WSL
+wsl --list --online          List installable distros
+wsl --list --verbose         List installed distros
+wsl                          Start default distro
+wsl -d Ubuntu                Start specific distro
+wsl --set-default Ubuntu     Set default distro
+wsl --shutdown               Stop all WSL distros
+wsl --terminate Ubuntu       Stop specific distro
+wsl --update                 Update WSL
+wsl --export Ubuntu file.tar Export distro
+wsl --import Name path file.tar Import distro
+wsl --unregister Ubuntu      Remove distro
+\\wsl$                       Open WSL files in Explorer address bar

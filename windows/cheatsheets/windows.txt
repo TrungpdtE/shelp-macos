@@ -1,0 +1,19 @@
+winver                       Show Windows version dialog
+systeminfo                   Show system information
+hostname                     Show computer name
+whoami                       Show current user
+where command                Show command path
+set                          List environment variables in cmd
+Get-ComputerInfo             Show Windows computer info
+Get-WindowsOptionalFeature -Online List optional Windows features
+Start-Process app            Start an application
+Start-Process .              Open current folder in Explorer
+explorer .                   Open current folder in Explorer
+notepad file.txt             Open file in Notepad
+clip < file.txt              Copy file content to clipboard
+Get-Clipboard                Print clipboard content
+Set-Clipboard "text"         Set clipboard text
+shutdown /r /t 0             Restart immediately
+shutdown /s /t 0             Shut down immediately
+control                      Open Control Panel
+ms-settings:                 Open Windows Settings URI

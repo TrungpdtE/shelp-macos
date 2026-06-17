@@ -1,0 +1,19 @@
+node --version              Show Node.js version
+npm --version               Show npm version
+npm init                    Create package.json
+npm install                 Install dependencies
+npm install package         Install package
+npm install -D package       Install dev dependency
+npm uninstall package        Remove package
+npm update                  Update dependencies
+npm run                     List package scripts
+npm run dev                 Run dev script
+npm test                    Run tests
+npm run build               Run build script
+npm outdated                Show outdated packages
+npm audit                   Audit dependencies
+npm audit fix               Fix dependency vulnerabilities
+npx command                 Run package command
+corepack enable             Enable package manager shims
+yarn install                Install dependencies with Yarn
+pnpm install                Install dependencies with pnpm

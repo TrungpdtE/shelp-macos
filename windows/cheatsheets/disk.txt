@@ -1,0 +1,14 @@
+Get-PSDrive                 Show drives and free space
+Get-Volume                  Show volumes
+Get-Disk                    List disks
+Get-Partition               List partitions
+Get-ChildItem               List files
+Get-ChildItem -Force         List hidden files too
+Get-ChildItem -Recurse       List files recursively
+Measure-Object              Measure pipeline objects
+Compress-Archive path zip    Create zip archive
+Expand-Archive zip path      Extract zip archive
+Get-FileHash file            Print SHA-256 file hash
+fsutil volume diskfree C:    Show free space for C drive
+chkdsk C:                   Check disk
+cleanmgr                    Open Disk Cleanup

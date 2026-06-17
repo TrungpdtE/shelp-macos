@@ -1,0 +1,14 @@
+winget --version             Show winget version
+winget search name           Search packages
+winget show package          Show package details
+winget install package       Install package
+winget uninstall package     Remove package
+winget list                  List installed packages
+winget upgrade               List available upgrades
+winget upgrade --all         Upgrade all packages
+winget source list           List package sources
+winget source update         Update package sources
+winget export -o apps.json   Export installed packages
+winget import -i apps.json   Install packages from export
+winget settings              Open winget settings
+winget features              List experimental features
